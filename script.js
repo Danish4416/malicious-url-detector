@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000/predict";
+const API_URL = "https://malicious-url-detector-tql9.onrender.com";
 
 const urlInput = document.getElementById("urlInput");
 const scanBtn = document.getElementById("scanBtn");
