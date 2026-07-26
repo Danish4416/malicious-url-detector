@@ -1,4 +1,4 @@
-const API_URL = "https://malicious-url-detector-tql9.onrender.com";
+const API_URL = "https://malicious-url-detector-tql9.onrender.com/predict";
 
 const urlInput = document.getElementById("urlInput");
 const scanBtn = document.getElementById("scanBtn");
