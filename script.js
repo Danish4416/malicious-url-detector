@@ -32,19 +32,24 @@ async function scan() {
   try {
     const res = await fetch(API_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify({ url }),
     });
 
-    if (!res.ok) throw new Error(`Server responded ${res.status}`);
+    if (!res.ok) {
+      throw new Error(`Server responded ${res.status}`);
+    }
 
     const data = await res.json();
     renderResult(data);
+
   } catch (err) {
-  console.error(err); // keep this for debugging
-  errorMsg.textContent = "";
-}
-  finally {
+    console.error(err);
+    errorMsg.textContent =
+      "Unable to reach the scanner. Please try again in a moment.";
+  } finally {
     setLoading(false);
   }
 }
@@ -59,30 +64,46 @@ function renderResult(data) {
   resultCard.hidden = false;
 
   const color = CLASS_COLORS[data.prediction] || "var(--muted)";
+
   verdictDot.style.background = color;
   verdictLabel.textContent = data.display_label || data.prediction;
   verdictLabel.style.color = color;
   verdictLabel.style.textTransform = "none";
-  confidenceText.textContent = `${(data.confidence * 100).toFixed(1)}% confidence`;
+
+  confidenceText.textContent =
+    `${(data.confidence * 100).toFixed(1)}% confidence`;
 
   probBars.innerHTML = "";
-  const sorted = Object.entries(data.all_probabilities).sort((a, b) => b[1] - a[1]);
+
+  const sorted = Object.entries(data.all_probabilities || {})
+    .sort((a, b) => b[1] - a[1]);
+
   for (const [cls, prob] of sorted) {
     const row = document.createElement("div");
     row.className = "prob-row";
+
     row.innerHTML = `
       <span class="prob-name">${cls}</span>
-      <span class="prob-track"><span class="prob-fill" style="width:${prob * 100}%; background:${CLASS_COLORS[cls] || "var(--muted)"}"></span></span>
+      <span class="prob-track">
+        <span
+          class="prob-fill"
+          style="width:${prob * 100}%; background:${CLASS_COLORS[cls] || "var(--muted)"}">
+        </span>
+      </span>
       <span class="prob-pct">${(prob * 100).toFixed(1)}%</span>
     `;
+
     probBars.appendChild(row);
   }
 
   explanationEl.innerHTML = formatExplanation(data.explanation);
-  resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  resultCard.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest",
+  });
 }
 
-// Converts the backend's lightweight markdown (**headers**, - bullets) into HTML
+// Converts backend markdown (**headers**, - bullets) into HTML
 function formatExplanation(text) {
   if (!text || text.trim().startsWith("✅")) {
     return `<p class="all-clear">${text || "No red flags detected."}</p>`;
@@ -94,21 +115,33 @@ function formatExplanation(text) {
 
   for (const line of lines) {
     const trimmed = line.trim();
+
     if (!trimmed) continue;
 
     if (trimmed.startsWith("**") && trimmed.endsWith("**")) {
-      if (inList) { html += "</ul>"; inList = false; }
+      if (inList) {
+        html += "</ul>";
+        inList = false;
+      }
       html += `<h4>${trimmed.replaceAll("**", "")}</h4>`;
     } else if (trimmed.startsWith("-")) {
-      if (!inList) { html += "<ul>"; inList = true; }
+      if (!inList) {
+        html += "<ul>";
+        inList = true;
+      }
       html += `<li>${trimmed.slice(1).trim()}</li>`;
     }
   }
+
   if (inList) html += "</ul>";
+
   return html;
 }
 
 scanBtn.addEventListener("click", scan);
+
 urlInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") scan();
+  if (e.key === "Enter") {
+    scan();
+  }
 });
