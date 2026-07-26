@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URL Threat Scanner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scanline" id="scanline"></div>
+
+<main class="page">
+  <header class="eyebrow-block">
+    <span class="eyebrow">URL THREAT SCANNER</span>
+    <h1>Check a link before you trust it</h1>
+    <p class="sub">Paste any URL — the model checks it against 55 structural signals and text patterns, then explains what it found.</p>
+  </header>
+
+  <section class="scanner-card" id="scannerCard">
+    <div class="input-row">
+      <span class="input-icon">›</span>
+      <input type="text" id="urlInput" placeholder="paste-a-url-here.com/path" autocomplete="off" spellcheck="false">
+      <button id="scanBtn">Scan</button>
+    </div>
+    <p class="error" id="errorMsg"></p>
+  </section>
+
+  <section class="result-card" id="resultCard" hidden>
+    <div class="verdict-row">
+      <div class="verdict-badge" id="verdictBadge">
+        <span class="verdict-dot" id="verdictDot"></span>
+        <span class="verdict-label" id="verdictLabel">—</span>
+      </div>
+      <div class="confidence" id="confidenceText">—</div>
+    </div>
+
+    <div class="prob-bars" id="probBars"></div>
+
+    <div class="explanation" id="explanation"></div>
+  </section>
+
+  <footer class="footer">
+    <span>Backend: <code>http://127.0.0.1:8000</code></span>
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

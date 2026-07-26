@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+scikit-learn
+numpy
+pandas
+scipy
+joblib
+requests
+beautifulsoup4
+lxml
+python-whois
+tldextract
+validators
+pydantic
